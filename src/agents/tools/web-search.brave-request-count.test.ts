@@ -41,11 +41,16 @@ describe("web_search Brave request count behavior", () => {
       },
       sandboxed: true,
     });
-    await tool?.execute?.("call-1", { query: "openclaw" });
+    expect(tool).not.toBeNull();
+    expect(typeof tool?.execute).toBe("function");
+    await tool!.execute("call-1", { query: "openclaw" });
 
     expect(fetchWithSsrFGuardMock).toHaveBeenCalledTimes(1);
-    const request = fetchWithSsrFGuardMock.mock.calls[0]?.[0] as { url?: string };
-    const url = new URL(request.url ?? "https://api.search.brave.com/res/v1/web/search");
+    const firstCall = fetchWithSsrFGuardMock.mock.calls[0];
+    expect(firstCall).toBeDefined();
+    const request = firstCall[0] as { url?: string };
+    expect(request.url).toBeDefined();
+    const url = new URL(request.url!);
     expect(url.searchParams.get("count")).toBe("10");
   });
 });
