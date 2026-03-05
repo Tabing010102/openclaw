@@ -74,6 +74,7 @@ await web_search({
 
 - The Data for AI plan is **not** compatible with `web_search`.
 - Brave provides paid plans; check the Brave API portal for current limits.
+- `tools.web.search.maxResults` (or tool arg `count`) is sent as one Brave API request with `count=<N>`; OpenClaw does not fan out N separate Brave requests.
 - Brave Terms include restrictions on some AI-related uses of Search Results. Review the Brave Terms of Service and confirm your intended use is compliant. For legal questions, consult your counsel.
 - Results are cached for 15 minutes by default (configurable via `cacheTtlMinutes`).
 
